@@ -265,12 +265,19 @@ a {
 
 .brand {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: var(--s-2);
   font-weight: 600;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1;
   letter-spacing: 0;
+}
+
+.brand-en {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-muted);
 }
 
 .brand-dot {
@@ -450,7 +457,7 @@ a {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: var(--s-12);
-  align-items: end;
+  align-items: center;
 }
 
 .hero-copy {
@@ -469,8 +476,8 @@ a {
 
 .hero-title {
   margin: 0;
-  font-size: clamp(36px, 4.6vw, 56px);
-  line-height: 1.15;
+  font-size: clamp(34px, 4.1vw, 50px);
+  line-height: 1.18;
   font-weight: 500;
   letter-spacing: -0.025em;
   color: var(--ink-primary);
@@ -521,7 +528,7 @@ a {
   align-items: flex-start;
   justify-self: start;
   gap: var(--s-3);
-  padding-top: var(--s-20);
+  padding-top: var(--s-6);
 }
 
 .hero-phone-frame {
@@ -551,6 +558,138 @@ a {
   font-size: 12px;
   color: var(--ink-muted);
   text-align: center;
+}
+
+/* === PERSONAL PORTFOLIO HOME HERO === */
+.home-hero {
+  padding: var(--s-24) 0 var(--s-20);
+}
+
+.home-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: var(--s-12);
+  align-items: end;
+}
+
+.profile-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-4);
+}
+
+.profile-name {
+  margin: 0;
+  font-size: clamp(40px, 5vw, 56px);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+.profile-name-en {
+  font-size: clamp(16px, 1.8vw, 20px);
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.profile-tagline {
+  margin: var(--s-5) 0 0;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  word-break: keep-all;
+}
+
+.profile-brief {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--s-2) var(--s-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.brief-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.brief-row:last-child {
+  border-bottom: none;
+}
+
+.brief-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.brief-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  word-break: keep-all;
+}
+
+/* === CAPABILITIES & TOOLS GRID === */
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-8) var(--s-10);
+}
+
+.cap-item {
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.cap-num {
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.cap-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  word-break: keep-all;
+}
+
+.cap-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.cap-tools {
+  margin-top: var(--s-2);
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+/* === CHAPTER FOOTER NAV === */
+.chapter-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
 }
 
 @keyframes hero-enter {
@@ -1454,6 +1593,7 @@ a {
   }
 
   .hero-grid,
+  .home-hero-grid,
   .walkthrough,
   .ds-grid,
   .contact-grid,
@@ -1507,6 +1647,7 @@ a {
 
   .device-canvas,
   .hero-facts,
+  .cap-grid,
   .swatch-grid,
   .principles-grid {
     grid-template-columns: 1fr;

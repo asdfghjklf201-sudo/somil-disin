@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Somil Design — 솜일기 제품 디자인 &amp; 엔지니어링 포트폴리오</title>
+  <title>이승원 · Seungwon Lee — Product Design &amp; Engineering Portfolio</title>
   <meta
     name="description"
-    content="외부 서버 없이 기기 안에서 동작하는 한국어 일기 앱 솜일기(Somil Diary)와 종이 디자인 시스템을 기록한 개인 포트폴리오"
+    content="이승원(Seungwon Lee) 개인 포트폴리오 — 인터페이스 설계, 디자인 시스템, 모바일·온디바이스 AI 구현과 프로젝트 챕터를 정리했습니다."
   />
   <link
     rel="icon"
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23FBF6EC'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%237A4A2B'/%3E%3C/svg%3E"
   />
-  <link rel="stylesheet" href="./styles.css?v=20261203-2" />
+  <link rel="stylesheet" href="./styles.css?v=20261203-3" />
   <script>
     (function () {
       try {
@@ -32,17 +32,18 @@
   <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
 
   <div id="page-root">
-  <header class="site-header">
+  <header class="site-header" data-swarm-stage>
     <div class="container header-inner">
       <a class="brand" href="#intro">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>Somil Design</span>
+        <span>이승원</span>
+        <span class="brand-en">Seungwon Lee</span>
       </a>
 
       <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="#works">프로젝트</a>
-        <a href="#case-study">솜일기 케이스 스터디</a>
-        <a href="#design-system">디자인 시스템</a>
+        <a href="#intro">소개</a>
+        <a href="#capabilities">역량과 기술</a>
+        <a href="#projects">프로젝트</a>
         <a href="#contact">연락처</a>
       </nav>
 
@@ -59,7 +60,7 @@
             <line x1="16" y1="13" x2="8" y2="13"></line>
             <line x1="16" y1="17" x2="8" y2="17"></line>
           </svg>
-          <span>포트폴리오 PDF</span>
+          <span>요약 PDF</span>
         </a>
 
         <button
@@ -80,17 +81,17 @@
     </div>
 
     <nav id="mobile-drawer" class="mobile-drawer" aria-label="모바일 메뉴">
-      <a href="#works">프로젝트</a>
-      <a href="#case-study">솜일기 케이스 스터디</a>
-      <a href="#design-system">디자인 시스템</a>
+      <a href="#intro">소개</a>
+      <a href="#capabilities">역량과 기술</a>
+      <a href="#projects">프로젝트</a>
       <a href="#contact">연락처</a>
-      <a href="./assets/docs/somil-diary-portfolio.pdf" target="_blank" rel="noopener">포트폴리오 PDF 보기</a>
+      <a href="./assets/docs/somil-diary-portfolio.pdf" target="_blank" rel="noopener">요약 PDF 보기</a>
     </nav>
   </header>
 
   <main id="main-content">
-    <!-- 01. SCENE HERO -->
-    <section id="intro" class="hero">
+    <!-- 01. PERSONAL PROFILE HERO -->
+    <section id="intro" class="hero home-hero" data-swarm-stage>
       <div class="hero-scene-bg" aria-hidden="true">
         <img
           src="./assets/hero-scene.jpg"
@@ -101,83 +102,123 @@
         />
       </div>
 
-      <div class="container hero-grid">
+      <div class="container home-hero-grid">
         <div class="hero-copy">
           <div class="hero-meta">
-            <span class="folio-num">01 / Portfolio</span>
-            <span class="mono">Product Design · Android · On-Device AI</span>
+            <span class="folio-num">01 / Profile</span>
+            <span class="mono">Product Builder · UI/UX · On-Device Android</span>
           </div>
 
-          <h1 class="hero-title">
-            기기 안에서 쓰고 기억하는<br />한국어 일기장, 솜일기
-          </h1>
+          <div class="profile-name-row">
+            <h1 class="profile-name">이승원</h1>
+            <span class="profile-name-en mono">Seungwon Lee</span>
+          </div>
+
+          <p class="profile-tagline">
+            화면 설계부터 코드 구현, 실기기 검증까지<br />하나의 흐름으로 제품을 완성합니다
+          </p>
 
           <p class="hero-desc">
-            외부 서버 대신 스마트폰 내부의 Gemma 4 E2B로 답하는 Android 일기 앱과 종이 디자인 시스템을 설계하고 실기기에서 검증했습니다.
+            정적인 시안에 머무르지 않고 디자인 토큰과 인터페이스, 네이티브 앱 동작까지 직접 연결해 작동하는 결과물을 만듭니다. 사용자 맥락을 정리하고 제약 조건을 끝까지 추적해 기록하는 작업을 지향합니다.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#case-study">
-              <span>케이스 스터디 보기</span>
+            <a class="btn btn-primary" href="#projects">
+              <span>프로젝트 챕터 보기</span>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-            <a
-              class="btn btn-secondary"
-              href="./assets/docs/somil-diary-portfolio.pdf"
-              target="_blank"
-              rel="noopener"
-            >
-              <span>16장 요약 PDF</span>
+            <a class="btn btn-secondary" href="#capabilities">
+              <span>보유 역량과 기술</span>
             </a>
-          </div>
-
-          <div class="hero-facts">
-            <div>
-              <div class="fact-label">대표 작업</div>
-              <div class="fact-value">솜일기 (Android 0.1.4)</div>
-            </div>
-            <div>
-              <div class="fact-label">구현 스택</div>
-              <div class="fact-value">Rust · Dioxus · Kotlin</div>
-            </div>
-            <div>
-              <div class="fact-label">실기기 검증</div>
-              <div class="fact-value mono">Galaxy Note20 · 2026.11</div>
-            </div>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <button
-            id="hero-phone-zoom"
-            type="button"
-            class="hero-phone-frame"
-            aria-label="솜일기 홈 화면 원본 크기로 보기"
-          >
-            <img
-              src="./assets/screenshots/01-home-top.jpg"
-              alt="Galaxy Note20에서 촬영한 솜일기 홈 화면"
-              width="264"
-              height="576"
-            />
-          </button>
-          <span class="hero-phone-caption mono">Galaxy Note20 · 실기기 화면 (클릭해 확대)</span>
+        <aside class="profile-brief" aria-label="핵심 요약">
+          <div class="brief-row">
+            <span class="brief-label">작업 방식</span>
+            <span class="brief-value">코드 기반 UI 설계 · 실기기 검증 · 문서화</span>
+          </div>
+          <div class="brief-row">
+            <span class="brief-label">주요 영역</span>
+            <span class="brief-value">모바일 UI/UX · 디자인 토큰 · 온디바이스 AI</span>
+          </div>
+          <div class="brief-row">
+            <span class="brief-label">대표 프로젝트</span>
+            <span class="brief-value">솜일기 (Android 0.1.4 · Galaxy Note20 검증)</span>
+          </div>
+          <div class="brief-row">
+            <span class="brief-label">기록 · 저장소</span>
+            <span class="brief-value mono">GitHub · Obsidian 위키 아카이브</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02. CAPABILITIES & TOOLS (NO FIGMA / NO PHOTOSHOP) -->
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="folio-num">02 / Capabilities</span>
+          <div>
+            <h2 class="section-title">보유 역량과 사용 기술</h2>
+            <p class="section-lead">
+              별도 그래픽 툴 시안 대신 코드와 디자인 토큰으로 직접 인터페이스를 구축하고, Android 실기기 환경에서 동작과 한계를 검증해 온 역량입니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="cap-grid">
+          <div class="cap-item">
+            <span class="cap-num mono">01</span>
+            <h3 class="cap-title">프로덕트 기획 · UI/UX 설계</h3>
+            <p class="cap-desc">
+              사용자 여정과 예외 상태(로딩·실패·빈 화면)를 함께 설계하고, 4px 그리드·WCAG AA 대비·접근성 규격을 코드 토큰으로 문서화합니다.
+            </p>
+            <div class="cap-tools mono">Design Tokens · 4px Grid · WCAG AA · Inline SVG</div>
+          </div>
+
+          <div class="cap-item">
+            <span class="cap-num mono">02</span>
+            <h3 class="cap-title">앱 · 웹 프론트엔드 및 코어 구현</h3>
+            <p class="cap-desc">
+              Rust(Dioxus) 컴포넌트와 로컬 상태 관리, HTML/CSS/JavaScript 정적 웹, Kotlin/Java 기반 Android 플랫폼 브리지를 연결합니다.
+            </p>
+            <div class="cap-tools mono">Rust · Dioxus · Java · Kotlin · HTML/CSS/JS · Python</div>
+          </div>
+
+          <div class="cap-item">
+            <span class="cap-num mono">03</span>
+            <h3 class="cap-title">온디바이스 AI · 보안 연동</h3>
+            <p class="cap-desc">
+              외부 API 없이 기기 안에서 동작하는 로컬 추론 파이프라인을 구성하고, BiometricPrompt 생체 인증과 FLAG_SECURE 화면 보호를 적용합니다.
+            </p>
+            <div class="cap-tools mono">Gemma 4 E2B · LiteRT-LM · BiometricPrompt · Local JSON</div>
+          </div>
+
+          <div class="cap-item">
+            <span class="cap-num mono">04</span>
+            <h3 class="cap-title">개발 도구 · 검증 워크플로</h3>
+            <p class="cap-desc">
+              빌드·서명·실기기 설치를 스크립트로 자동화하고, 문제 해결 과정과 의사결정 근거를 Git 이력과 Obsidian 위키로 체계적으로 기록합니다.
+            </p>
+            <div class="cap-tools mono">VS Code · Git/GitHub · Android SDK/ADB · Obsidian · AI Agents</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 02. SELECTED WORKS (ASYMMETRIC 7:5) -->
-    <section id="works" class="section">
+    <!-- 03. PROJECT CHAPTERS -->
+    <section id="projects" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="folio-num">02 / Works</span>
+          <span class="folio-num">03 / Projects</span>
           <div>
-            <h2 class="section-title">선택한 작업</h2>
+            <h2 class="section-title">프로젝트 챕터</h2>
             <p class="section-lead">
-              인터페이스 설계에서 끝나지 않고 실기기 실행 파일과 토큰 문서까지 하나로 연결한 두 가지 결과물입니다.
+              각 카드를 선택하면 기획 배경, 실기기 화면, 기술 구조, 트러블슈팅과 한계를 정리한 전용 챕터 페이지로 이동합니다.
             </p>
           </div>
         </div>
@@ -186,12 +227,12 @@
           <article class="work-card is-primary">
             <div>
               <div class="work-top">
-                <span class="mono">01 · Android App &amp; On-Device AI</span>
+                <span class="mono">Chapter 01 · Android App &amp; On-Device AI</span>
                 <span class="mono">2026.11</span>
               </div>
               <h3 class="work-title">솜일기 (Somil Diary)</h3>
               <p class="work-summary">
-                사적인 하루를 외부로 보내지 않고 기기 안에서 보관하고 돌아보는 로컬 일기 앱입니다. 저장 우선 구조, Gemma 4 E2B 공감 답변, 원문 근거 기억 관리, 월별 5감정 회고, 지문 잠금과 화면 보호까지 1인 프로젝트로 구현했습니다.
+                사적인 하루를 외부로 보내지 않고 스마트폰 안에서 보관하고 돌아보는 로컬 일기 앱입니다. 저장 우선 구조, Gemma 4 E2B 공감 답변, 원문 근거 기억 제어, 월별 5감정 회고, 지문 잠금과 비행기 모드 오프라인 동작까지 Galaxy Note20 실기기에서 검증했습니다.
               </p>
               <div class="work-meta-line">Rust · Dioxus 0.7.10 · Kotlin/JNI · LiteRT-LM 0.18.1</div>
             </div>
@@ -202,8 +243,8 @@
               <img src="./assets/screenshots/07-month-chart.jpg" alt="" />
             </div>
 
-            <a class="work-link" href="#case-study">
-              <span>상세 케이스 스터디 읽기</span>
+            <a class="work-link" href="./projects/somil-diary.html">
+              <span>Chapter 01 상세 보기</span>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
@@ -214,12 +255,12 @@
           <article class="work-card is-secondary">
             <div>
               <div class="work-top">
-                <span class="mono">02 · Design System</span>
+                <span class="mono">Chapter 02 · Design System</span>
                 <span class="mono">Tokens · A11y</span>
               </div>
               <h3 class="work-title">Somil Paper Design System</h3>
               <p class="work-summary">
-                오프라인 모바일 환경을 위해 원격 폰트와 과장된 장식을 배제하고 구축한 종이 일기장 토큰 체계입니다. 대비 기준(4.5:1 이상), 색상 단독 표기를 금지하는 5감정 스케일, 코드 네이티브 SVG 캐릭터 규격을 정의했습니다.
+                오프라인 모바일 환경을 위해 원격 폰트와 과장된 장식을 배제하고 코드 기반으로 구축한 종이 일기장 토큰 체계입니다. 대비 기준(4.5:1 이상), 색상 단독 표기를 금지하는 5감정 스케일, 코드 네이티브 SVG 캐릭터 표정 규격을 정의했습니다.
               </p>
               <div class="work-meta-line">4px Grid · WCAG AA · Inline SVG</div>
             </div>
@@ -232,8 +273,8 @@
               <div class="work-swatch-item"><span style="background:#5f7c9e"></span><code>5F7C9E</code></div>
             </div>
 
-            <a class="work-link" href="#design-system">
-              <span>토큰과 표정 시스템 체험하기</span>
+            <a class="work-link" href="./projects/somil-diary.html#design-system">
+              <span>Chapter 02 디자인 시스템 보기</span>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
@@ -244,461 +285,16 @@
       </div>
     </section>
 
-    <!-- 03. DEEP CASE STUDY: SOMIL DIARY -->
-    <section id="case-study" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="folio-num">03 / Case Study</span>
-          <div>
-            <h2 class="section-title">솜일기 — 사적인 하루를 기기 안에서 기록하고 돌아봅니다</h2>
-            <p class="section-lead">
-              외부 AI API 대신 로컬 모델을 선택해 기록 보관부터 공감 응답, 감정 회고까지 스마트폰 안에서 이어지는 경험을 설계했습니다. 실제 Galaxy Note20 촬영 화면과 현재 코드에 근거해 확인된 결과와 남은 한계를 구분해 정리했습니다.
-            </p>
-          </div>
-        </div>
-
-        <!-- 3.1 Build Scope -->
-        <div class="case-block">
-          <div class="case-block-head">
-            <h3 class="case-block-title">개발 범위와 기술 선택</h3>
-            <p class="case-block-note">Cargo.toml · Android Gradle · 빌드 스크립트 근거</p>
-          </div>
-
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>영역</th>
-                  <th>선택한 기술</th>
-                  <th>선택 이유와 현재 경계</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>화면 · UI</td>
-                  <td class="col-tech">Rust · Dioxus 0.7.10</td>
-                  <td>컴포넌트와 상태를 Rust로 구성하고 Android WebView에 표시합니다. 코드 네이티브 SVG 캐릭터와 로컬 토큰을 사용합니다.</td>
-                </tr>
-                <tr>
-                  <td>저장 · 검증</td>
-                  <td class="col-tech">Rust · Local JSON</td>
-                  <td>일기 원문을 먼저 앱 전용 JSON에 저장한 뒤, 분석 결과와 기억 근거의 불변식을 검증합니다.</td>
-                </tr>
-                <tr>
-                  <td>Android 연동</td>
-                  <td class="col-tech">Kotlin · Java · JNI</td>
-                  <td>알림 예약, BiometricPrompt 지문 잠금, FLAG_SECURE 화면 보호, 앱 전용 저장 경로를 플랫폼 API와 연결했습니다.</td>
-                </tr>
-                <tr>
-                  <td>로컬 AI</td>
-                  <td class="col-tech">Gemma 4 E2B · LiteRT-LM 0.18.1</td>
-                  <td>기본 CPU 추론 경로를 사용하며, 즉시 보여주는 공감 응답과 구조화 감정·기억 분석 프롬프트를 분리했습니다.</td>
-                </tr>
-                <tr>
-                  <td>패키징 · 배포</td>
-                  <td class="col-tech">arm64 · Android APK 0.1.4</td>
-                  <td>실기기 설치용 시험판(targetSdk 36, 16KB 정렬 확인)이며 정식 스토어 출시와는 구분합니다.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- 3.2 Interactive Real-Device Screen Walkthrough (Moment 1) -->
-        <div class="case-block">
-          <div class="case-block-head">
-            <h3 class="case-block-title">실기기 화면 워크스루</h3>
-            <p class="case-block-note">Galaxy Note20 촬영 화면 10장 · 단계 선택 및 화면 클릭 확대</p>
-          </div>
-
-          <div class="walkthrough">
-            <div id="chapter-list" class="chapter-list" role="tablist" aria-label="솜일기 화면 단계"></div>
-
-            <div class="device-stage" role="tabpanel">
-              <div class="device-stage-head">
-                <span id="stage-meta" class="device-stage-meta mono">Galaxy Note20 · 01 / 07</span>
-                <div id="subview-tabs" class="subview-tabs" hidden></div>
-              </div>
-
-              <div class="device-canvas">
-                <div>
-                  <div class="phone-shell">
-                    <button
-                      id="stage-screen-btn"
-                      type="button"
-                      class="phone-screen-btn"
-                      aria-label="현재 앱 화면 원본 크기로 확대"
-                    >
-                      <img
-                        id="stage-img"
-                        src="./assets/screenshots/01-home-top.jpg"
-                        alt="솜일기 홈 화면"
-                      />
-                    </button>
-                  </div>
-                  <div class="phone-zoom-hint">화면 클릭 시 원본 크기 확대</div>
-                </div>
-
-                <div class="stage-detail">
-                  <h4 id="stage-heading">크림 톤과 솜이 캐릭터를 중심으로 기록을 시작합니다</h4>
-                  <p id="stage-body"></p>
-                  <ul id="stage-points" class="stage-points"></ul>
-                  <div id="stage-evidence" class="stage-evidence"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3.3 Architecture & Pipeline (Open editorial layout) -->
-        <div class="case-block">
-          <div class="case-block-head">
-            <h3 class="case-block-title">시스템 구조와 온디바이스 AI 파이프라인</h3>
-            <p class="case-block-note">UI · 저장 · 분석 · 플랫폼 경계 분리</p>
-          </div>
-
-          <div class="arch-grid">
-            <div class="arch-col">
-              <h4>레이어 아키텍처</h4>
-              <div class="layer-stack">
-                <div class="layer-row">
-                  <span class="layer-name">diary-ui</span>
-                  <span class="layer-desc">Dioxus 화면(홈·쓰기·마음·설정)과 접근성 상태 표시</span>
-                </div>
-                <div class="layer-row">
-                  <span class="layer-name">diary-app</span>
-                  <span class="layer-desc">단일 직렬 작업 큐, request_id 소유권 검증, 분석 파싱</span>
-                </div>
-                <div class="layer-row">
-                  <span class="layer-name">diary-core</span>
-                  <span class="layer-desc">앱 전용 로컬 JSON 저장 및 영속 상태 불변식 검증</span>
-                </div>
-                <div class="layer-row">
-                  <span class="layer-name">diary-platform</span>
-                  <span class="layer-desc">JNI · JSON 명령/이벤트 브리지(명령 화이트리스트 검증)</span>
-                </div>
-                <div class="layer-row">
-                  <span class="layer-name">Android Host</span>
-                  <span class="layer-desc">LiteRT-LM 추론 · BiometricPrompt · FLAG_SECURE · 알림</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-col">
-              <h4>저장 우선 · 분리 추론 흐름</h4>
-              <div class="pipeline-steps">
-                <div class="pipe-step">
-                  <span class="pipe-num">01</span>
-                  <div>
-                    <strong>원문 먼저 로컬 저장</strong>
-                    <span>저장 완료 후에만 AI 작업 요청을 발행해 원문 손실 차단</span>
-                  </div>
-                </div>
-                <div class="pipe-step">
-                  <span class="pipe-num">02</span>
-                  <div>
-                    <strong>공감 응답 생성</strong>
-                    <span>오늘 일기와 잊지 않은 관련 기억만으로 한국어 한마디 생성</span>
-                  </div>
-                </div>
-                <div class="pipe-step">
-                  <span class="pipe-num">03</span>
-                  <div>
-                    <strong>구조화 분석 · 원문 근거 검증</strong>
-                    <span>5감정 강도 JSON 파싱과 원문 구간 재매칭 후에만 기억 보관</span>
-                  </div>
-                </div>
-                <div class="pipe-step">
-                  <span class="pipe-num">04</span>
-                  <div>
-                    <strong>현재 요청만 반영</strong>
-                    <span>request_id가 일치하지 않는 지연·취소 이벤트는 폐기</span>
-                  </div>
-                </div>
-              </div>
-              <p class="arch-footnote">
-                단계별 순서를 설명하는 개념도이며, 실제 응답 지연시간은 별도 측정 과제로 분리했습니다
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3.4 Problem Solving -->
-        <div class="case-block">
-          <div class="case-block-head">
-            <h3 class="case-block-title">구현 과정에서 드러난 문제와 해결</h3>
-            <p class="case-block-note">실기기 디버깅과 빌드 로그에서 원인을 추적한 4가지 사례</p>
-          </div>
-
-          <div class="case-list">
-            <div class="case-row">
-              <div>
-                <div class="case-row-title">실행 직후 흰 화면 멈춤</div>
-                <div class="case-row-tag">Android · Dioxus WebSocket</div>
-              </div>
-              <div>
-                <div class="case-col-label">확인한 원인</div>
-                <p class="case-col-text">
-                  Dioxus 0.7.10은 앱 내부 127.0.0.1 TCP/WebSocket으로 DOM 변경을 전달하는데, 오프라인 앱 구성 중 INTERNET 권한을 제거하면서 로컬 소켓 자체가 차단됐습니다.
-                </p>
-              </div>
-              <div>
-                <div class="case-col-label">적용한 해결</div>
-                <p class="case-col-text">
-                  내부 loopback 소켓에 필요한 권한을 복원하고 네트워크 보안 설정을 127.0.0.1 평문 한정으로 유지해 원격 통신 없는 정상 구동을 확보했습니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="case-row">
-              <div>
-                <div class="case-row-title">2GB 이상 모델 패키징 실패</div>
-                <div class="case-row-tag">Gradle · zipflinger</div>
-              </div>
-              <div>
-                <div class="case-col-label">확인한 원인</div>
-                <p class="case-col-text">
-                  Gemma 4 E2B 번들 모델(약 2.4GB)을 기본 Gradle 자산 처리 경로로 묶을 때, 내부 구현이 파일을 Java byte 배열로 읽으려다 크기 한계로 실패했습니다.
-                </p>
-              </div>
-              <div>
-                <div class="case-col-label">적용한 해결</div>
-                <p class="case-col-text">
-                  zipflinger LargeFileSource 기반 스트리밍 주입 단계를 빌드 파이프라인에 도입하고, zipalign 정렬 → 재서명 → SHA-256 검증까지 자동화했습니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="case-row">
-              <div>
-                <div class="case-row-title">기억 근거 문자열 불일치</div>
-                <div class="case-row-tag">Rust · Grounding</div>
-              </div>
-              <div>
-                <div class="case-col-label">확인한 원인</div>
-                <p class="case-col-text">
-                  로컬 모델이 일기 문장을 인용할 때 공백이나 문장부호를 미세하게 정규화하면, 엄격한 문자열 일치 검사에서 유효한 기억까지 탈락했습니다.
-                </p>
-              </div>
-              <div>
-                <div class="case-col-label">적용한 해결</div>
-                <p class="case-col-text">
-                  extract_grounded_quote로 유연하게 위치를 찾되 저장은 반드시 실제 일기 원문 구간으로 되돌려 보관하고, 근거가 없는 항목은 거부했습니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="case-row">
-              <div>
-                <div class="case-row-title">지문 잠금 비활성화 &amp; 초기 검은 실루엣</div>
-                <div class="case-row-tag">Biometric · SVG FOUC</div>
-              </div>
-              <div>
-                <div class="case-col-label">확인한 원인</div>
-                <p class="case-col-text">
-                  매니페스트의 USE_BIOMETRIC 누락과 브리지 명령 미등록으로 토글이 막혔고, 앱 시작 직후 CSS 적용 전 SVG 기본 fill(#000)로 인해 솜이가 잠시 검은 실루엣으로 보였습니다.
-                </p>
-              </div>
-              <div>
-                <div class="case-col-label">적용한 해결</div>
-                <p class="case-col-text">
-                  생체 권한·명령 화이트리스트를 보완해 즉시 지문 인증을 연결하고, SVG 인라인 기본 색상과 Android 12+ 아이보리 스플래시 테마(#FFFDF8)를 적용했습니다.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3.5 Validation & Honest Limits -->
-        <div class="case-block">
-          <div class="case-block-head">
-            <h3 class="case-block-title">확인한 결과와 남은 과제</h3>
-            <p class="case-block-note">0.1.4 디버그 시험판 기준 · 미검증 성능·보안 완벽성 배제</p>
-          </div>
-
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>구분</th>
-                  <th>이번에 확인한 것</th>
-                  <th>아직 남은 과제</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>실기기 동작</td>
-                  <td>Galaxy Note20 앱 실행, 비행기 모드(Wi-Fi/모바일 데이터 OFF)에서 신규 일기 저장과 AI 응답 완료 관찰</td>
-                  <td>다기기 장기 안정성, 발열·메모리·지연시간 정식 벤치마크 측정</td>
-                </tr>
-                <tr>
-                  <td>Android 패키지</td>
-                  <td>최신 APK targetSdk 36, libmain.so·liblitertlm_jni.so PT_LOAD 16KB 정렬 확인</td>
-                  <td>16KB 페이지 크기 OS 실기기 실행, 정식 릴리스 서명 및 AAB 제출 경로</td>
-                </tr>
-                <tr>
-                  <td>보호 기능</td>
-                  <td>지문 잠금 자동 프롬프트, FLAG_SECURE 캡처 차단 관찰, 앱 전용 저장 및 백업 비활성 설정</td>
-                  <td>앱 수준 저장 파일 암호화, 전체 SDK·네트워크 런타임 전수 감사</td>
-                </tr>
-                <tr>
-                  <td>AI 품질</td>
-                  <td>원문 근거 검증 로직, 분석 전·실패·기록 없음 상태 분리</td>
-                  <td>한국어 장기 대화 품질·안전성 평가, 스토어 심사 정책 최종 점검</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04. INTERACTIVE DESIGN SYSTEM SPECIMEN (MOMENT 2) -->
-    <section id="design-system" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="folio-num">04 / Design System</span>
-          <div>
-            <h2 class="section-title">Somil Paper Design System</h2>
-            <p class="section-lead">
-              종이 일기장의 차분함과 접근성 기준(대비 4.5:1 이상)을 만족하도록 설계한 토큰 체계입니다. 아래에서 솜이의 감정 표정과 실제 컬러 토큰을 직접 눌러 확인할 수 있습니다.
-            </p>
-          </div>
-        </div>
-
-        <div class="ds-grid">
-          <div class="cotton-lab">
-            <div class="token-block-head">
-              <h4>솜이 표정 시스템</h4>
-              <span class="mono">Inline SVG</span>
-            </div>
-
-            <div class="cotton-stage-box">
-              <svg class="cotton-svg" viewBox="0 0 260 240" role="img" aria-label="표정을 바꿀 수 있는 솜이 캐릭터">
-                <ellipse class="cotton-shadow" cx="130" cy="218" rx="66" ry="9" />
-                <g>
-                  <circle class="cotton-body cotton-lobe" cx="100" cy="118" r="42" />
-                  <circle class="cotton-body cotton-lobe" cx="130" cy="98" r="47" />
-                  <circle class="cotton-body cotton-lobe" cx="160" cy="118" r="42" />
-                  <circle class="cotton-body cotton-lobe" cx="110" cy="146" r="38" />
-                  <circle class="cotton-body cotton-lobe" cx="150" cy="146" r="38" />
-                  <ellipse class="cotton-body" cx="130" cy="130" rx="62" ry="55" />
-
-                  <path class="cotton-arm" d="M77 132 C61 138 57 153 67 163" />
-                  <path class="cotton-arm" d="M183 132 C199 138 203 153 193 163" />
-
-                  <ellipse class="cotton-foot" cx="105" cy="185" rx="20" ry="10" />
-                  <ellipse class="cotton-foot" cx="155" cy="185" rx="20" ry="10" />
-
-                  <g>
-                    <ellipse class="cotton-eye" cx="112" cy="123" rx="5" ry="7" />
-                    <ellipse class="cotton-eye" cx="148" cy="123" rx="5" ry="7" />
-                    <circle class="cotton-eye-glint" cx="113.5" cy="120.5" r="1.5" />
-                    <circle class="cotton-eye-glint" cx="149.5" cy="120.5" r="1.5" />
-                    <ellipse class="cotton-blush" cx="97" cy="139" rx="9" ry="5" />
-                    <ellipse class="cotton-blush" cx="163" cy="139" rx="9" ry="5" />
-                    <path id="lab-cotton-mouth" class="cotton-mouth" d="M119 143 Q130 150 141 143" />
-                    <g id="lab-cotton-brows" style="display:none">
-                      <path class="cotton-brow" d="M104 111 Q112 108 120 111" />
-                      <path class="cotton-brow" d="M140 111 Q148 108 156 111" />
-                    </g>
-                  </g>
-
-                  <path class="cotton-leaf" d="M136 54 C145 43 158 45 162 52 C154 61 143 63 136 54Z" />
-                  <path class="cotton-leaf-vein" d="M139 55 C146 52 153 51 159 50" />
-                </g>
-
-                <circle class="cotton-fluff" cx="58" cy="88" r="5" />
-                <circle class="cotton-fluff" cx="203" cy="102" r="4" />
-                <circle class="cotton-fluff" cx="73" cy="183" r="3" />
-                <path class="cotton-spark" d="M207 62l1.4 4.1 4.1 1.4-4.1 1.4-1.4 4.1-1.4-4.1-4.1-1.4 4.1-1.4 1.4-4.1Z" />
-                <path class="cotton-spark" d="M48 142l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z" />
-              </svg>
-              <p id="lab-cotton-note" class="cotton-mood-note">
-                차분 · 평소 일기를 기다리는 편안한 표정
-              </p>
-            </div>
-
-            <div class="mood-controls" role="group" aria-label="솜이 표정 전환">
-              <button type="button" class="mood-btn" data-mood="calm" aria-pressed="true">차분</button>
-              <button type="button" class="mood-btn" data-mood="happy" aria-pressed="false">기쁨</button>
-              <button type="button" class="mood-btn" data-mood="heavy" aria-pressed="false">무거움</button>
-            </div>
-          </div>
-
-          <div class="ds-tokens-panel">
-            <div>
-              <div class="token-block-head">
-                <h4>시맨틱 컬러 팔레트</h4>
-                <span>클릭해 색상 코드 복사</span>
-              </div>
-              <div id="swatch-grid" class="swatch-grid"></div>
-            </div>
-
-            <div>
-              <div class="token-block-head">
-                <h4>5감정 스케일</h4>
-                <span>색상 단독 전달 금지 · 한글 라벨 병기</span>
-              </div>
-              <div class="emotion-row">
-                <span class="emotion-pill" style="background:var(--emotion-joy-soft)">
-                  <span class="emotion-dot" style="background:var(--emotion-joy)"></span>
-                  기쁨 Joy
-                </span>
-                <span class="emotion-pill" style="background:var(--emotion-sadness-soft)">
-                  <span class="emotion-dot" style="background:var(--emotion-sadness)"></span>
-                  슬픔 Sadness
-                </span>
-                <span class="emotion-pill" style="background:var(--emotion-anxiety-soft)">
-                  <span class="emotion-dot" style="background:var(--emotion-anxiety)"></span>
-                  불안 Anxiety
-                </span>
-                <span class="emotion-pill" style="background:var(--emotion-anger-soft)">
-                  <span class="emotion-dot" style="background:var(--emotion-anger)"></span>
-                  화남 Anger
-                </span>
-                <span class="emotion-pill" style="background:var(--emotion-calm-soft)">
-                  <span class="emotion-dot" style="background:var(--emotion-calm)"></span>
-                  차분 Calm
-                </span>
-              </div>
-            </div>
-
-            <div>
-              <div class="token-block-head">
-                <h4>접근성과 인터페이스 원칙</h4>
-                <span class="mono">WCAG AA · 4px Grid</span>
-              </div>
-              <div class="principles-grid">
-                <div class="principle-item">
-                  <strong>48px 터치 영역</strong>
-                  <p>모바일 입력·버튼은 최소 48×48px 크기와 8px 이상 간격을 지킵니다.</p>
-                </div>
-                <div class="principle-item">
-                  <strong>정직한 상태 표기</strong>
-                  <p>분석 전·분석 실패·기록 없음을 중립 점수로 변환하지 않고 구분합니다.</p>
-                </div>
-                <div class="principle-item">
-                  <strong>저자극 모션</strong>
-                  <p>prefers-reduced-motion 환경에서 전환 애니메이션을 비활성화합니다.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05. CONTACT & ARCHIVE -->
+    <!-- 04. CONTACT & ARCHIVE -->
     <section id="contact" class="section">
       <div class="container contact-grid">
         <div>
-          <span class="folio-num">05 / Contact &amp; Archive</span>
+          <span class="folio-num">04 / Contact &amp; Archive</span>
           <h2 class="section-title" style="margin-top: var(--s-4)">
-            솜일기 소스 코드와 발표 자료
+            연락처와 프로젝트 자료
           </h2>
           <p class="section-lead">
-            앱 원본 코드, 16장 발표용 PDF, 실기기 촬영 근거를 함께 공개합니다. 프로젝트 관련 문의나 피드백은 아래 채널로 연락해 주세요.
+            소스 코드와 16장 발표용 PDF를 함께 공개합니다. 프로젝트에 대한 질문이나 협업 문의는 아래 채널로 편하게 연락해 주세요.
           </p>
         </div>
 
@@ -746,27 +342,13 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Somil Design · Personal Portfolio</span>
+      <span>이승원 · Seungwon Lee</span>
       <span class="mono">Static HTML · Zero Tracking · Local Fonts</span>
     </div>
   </footer>
   </div>
 
-  <!-- LIGHTBOX -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="스크린샷 원본 확대 보기" hidden>
-    <div class="lightbox-inner">
-      <div class="lightbox-bar">
-        <span id="lightbox-caption"></span>
-        <button id="lightbox-close" type="button" class="lightbox-close">닫기 (Esc)</button>
-      </div>
-      <img id="lightbox-img" src="" alt="" />
-    </div>
-  </div>
-
-  <!-- COPY TOAST -->
-  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
-
-  <script src="./script.js?v=20261203-2"></script>
-  <script type="module" src="./swarm-intro.js?v=20261203-2"></script>
+  <script src="./script.js?v=20261203-3"></script>
+  <script type="module" src="./swarm-intro.js?v=20261203-3"></script>
 </body>
 </html>

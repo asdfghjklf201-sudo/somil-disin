@@ -5,7 +5,8 @@
 
 ## 구성 파일
 
-- `index.html`: 메인 포트폴리오 (소개 · 프로젝트 목록 · 솜일기 케이스 스터디 · 디자인 시스템 · 연락처)
+- `index.html`: 메인 포트폴리오 (이승원 · Seungwon Lee 소개 · 보유 역량과 기술 · 프로젝트 챕터 목록 · 연락처)
+- `projects/somil-diary.html`: Chapter 01–02 솜일기(Somil Diary) 케이스 스터디 및 종이 디자인 시스템 전용 페이지
 - `styles.css`: 4px 그리드, 크림 종이 시맨틱 토큰, 5감정 스케일, 반응형 레이아웃
 - `script.js`: 7단계 Galaxy Note20 실기기 워크스루, 확대 보기(Lightbox), 솜이 표정 전환, 컬러 토큰 복사
 - `swarm-intro.js` & `vendor/cursor-swarm-build/`: `cursor-swarm-build` (MIT License, Hadbi Mohamed) 기반 솜일기 웜 팔레트 페이지 리빌드 인트로 애니메이션

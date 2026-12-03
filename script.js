@@ -6,6 +6,13 @@
 (function () {
   "use strict";
 
+  const ASSET_BASE = document.documentElement.getAttribute("data-asset-base") || ".";
+
+  function assetPath(rel) {
+    if (/^(data:|https?:|\/)/.test(rel)) return rel;
+    return ASSET_BASE + "/" + rel.replace(/^\.\//, "");
+  }
+
   const CHAPTERS = [
     {
       id: "home",
@@ -209,7 +216,7 @@
     { name: "Secondary", hex: "#5E6B52" },
     { name: "Background", hex: "#FBF6EC" },
     { name: "Surface", hex: "#FFFDF8" },
-    { name: "Ink", hex: "#3A322B" }
+    { name: "Ink", hex: "#26201B" }
   ];
 
   /* === TOAST === */
@@ -343,7 +350,7 @@
     }
 
     if (stageImgEl) {
-      stageImgEl.src = view.src;
+      stageImgEl.src = assetPath(view.src);
       stageImgEl.alt = view.alt;
     }
     if (stageHeadingEl) stageHeadingEl.textContent = ch.heading;
@@ -387,7 +394,7 @@
     stageScreenBtn.addEventListener("click", function () {
       const ch = CHAPTERS[activeChapterIndex];
       const view = ch.views[activeViewIndex] || ch.views[0];
-      openLightbox(view.src, ch.title + " — " + view.alt);
+      openLightbox(assetPath(view.src), ch.title + " — " + view.alt);
     });
   }
 
@@ -395,7 +402,7 @@
   if (heroZoomBtn) {
     heroZoomBtn.addEventListener("click", function () {
       openLightbox(
-        "./assets/screenshots/01-home-top.jpg",
+        assetPath("./assets/screenshots/01-home-top.jpg"),
         "솜일기 홈 화면 — Galaxy Note20 실기기 촬영"
       );
     });

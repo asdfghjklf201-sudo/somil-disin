@@ -1,6 +1,6 @@
 import { drawFrame } from './draw.js';
 import { clamp, smoothDamp } from './geometry.js';
-import { buildPlan, INTRO } from './plan.js?v=20261203-2';
+import { buildPlan, INTRO } from './plan.js?v=20261203-3';
 /** How long the page takes to glide to the cursors, while building and while returning to the top. */
 const FOLLOW_SMOOTH = 0.34;
 const RETURN_SMOOTH = 0.75;

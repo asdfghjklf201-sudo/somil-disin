@@ -13,10 +13,10 @@ const MAX_TRAVEL = 0.85;
 const GAP = 0.18;
 /** The page scrolls back to the top this fast once everything is built, in pixels per second. */
 const RETURN_SPEED = 1400;
-const MIN_OUTRO = 0.8;
-const MAX_OUTRO = 2.4;
-const MIN_CURSORS = 5;
-const MAX_CURSORS = 8;
+const MIN_OUTRO = 0.6;
+const MAX_OUTRO = 1.0;
+const MIN_CURSORS = 4;
+const MAX_CURSORS = 4;
 function baseDuration(layer) {
     if (layer.kind === 'text')
         return clamp(0.55 + layer.chars * 0.028, 0.65, 1.6);
