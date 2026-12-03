@@ -1,5 +1,5 @@
 /* Somil Design — Personal Product Design & Engineering Portfolio
- * Warm paper editorial palette with full light / dark support.
+ * Warm paper editorial palette.
  * Built on a strict 4px spacing scale and Somil Diary's canonical tokens.
  */
 
@@ -96,50 +96,6 @@
   --t-base: 220ms;
 
   --container: 1120px;
-}
-
-:root[data-theme="dark"] {
-  --bg: #1c1917;
-  --surface: #262220;
-  --surface-muted: #322c28;
-  --surface-subtle: #2b2623;
-
-  --ink-primary: #f3ebdd;
-  --ink-secondary: #c6b8a6;
-  --ink-muted: #9a8d7e;
-
-  --border: rgba(243, 235, 221, 0.10);
-  --border-strong: rgba(243, 235, 221, 0.20);
-
-  --primary: #d9ae85;
-  --primary-hover: #e4bf9b;
-  --on-primary: #2b1b10;
-  --secondary: #a9b99a;
-  --accent: #e0a08b;
-  --ring: #d9ae85;
-
-  --emotion-joy: #e5bc63;
-  --emotion-sadness: #9bb4d2;
-  --emotion-anxiety: #b9a9d4;
-  --emotion-anger: #e0a08b;
-  --emotion-calm: #a3c2ac;
-  --emotion-joy-soft: #3a3020;
-  --emotion-sadness-soft: #26313d;
-  --emotion-anxiety-soft: #302a3b;
-  --emotion-anger-soft: #3a2621;
-  --emotion-calm-soft: #26332b;
-
-  --cotton-fill: #473e36;
-  --cotton-shade: #3a322c;
-  --cotton-line: #84725e;
-  --cotton-ink: #f3ebdd;
-  --cotton-blush: #9c5b4f;
-  --cotton-leaf: #8aa881;
-  --cotton-leaf-vein: #66845d;
-
-  --shadow-sm: none;
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.28);
-  --shadow-device: 0 20px 44px rgba(0, 0, 0, 0.45);
 }
 
 /* === RESET & BASE === */

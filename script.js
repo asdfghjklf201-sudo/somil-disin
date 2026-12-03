@@ -1,5 +1,5 @@
 /* Somil Design Portfolio — Interactions
- * Theme toggle, 7-chapter Galaxy Note20 walkthrough, lightbox,
+ * 7-chapter Galaxy Note20 walkthrough, lightbox,
  * Cotton Friend mood explorer, and click-to-copy design tokens.
  */
 
@@ -204,62 +204,13 @@
   };
 
   const SWATCHES = [
-    { name: "Primary", cssVar: "--primary", light: "#7A4A2B", dark: "#D9AE85" },
-    { name: "Accent", cssVar: "--accent", light: "#A34F38", dark: "#E0A08B" },
-    { name: "Secondary", cssVar: "--secondary", light: "#5E6B52", dark: "#A9B99A" },
-    { name: "Background", cssVar: "--bg", light: "#FBF6EC", dark: "#1C1917" },
-    { name: "Surface", cssVar: "--surface", light: "#FFFDF8", dark: "#262220" },
-    { name: "Ink", cssVar: "--ink-primary", light: "#3A322B", dark: "#F3EBDD" }
+    { name: "Primary", hex: "#7A4A2B" },
+    { name: "Accent", hex: "#A34F38" },
+    { name: "Secondary", hex: "#5E6B52" },
+    { name: "Background", hex: "#FBF6EC" },
+    { name: "Surface", hex: "#FFFDF8" },
+    { name: "Ink", hex: "#3A322B" }
   ];
-
-  /* === THEME === */
-  const root = document.documentElement;
-  const themeBtn = document.getElementById("theme-toggle");
-  const themeIconSun = document.getElementById("icon-sun");
-  const themeIconMoon = document.getElementById("icon-moon");
-  const themeModeLabel = document.getElementById("token-mode-label");
-
-  function getInitialTheme() {
-    try {
-      const saved = localStorage.getItem("somil-portfolio-theme");
-      if (saved === "light" || saved === "dark") return saved;
-    } catch (_) {}
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  }
-
-  function applyTheme(theme, persist) {
-    root.setAttribute("data-theme", theme);
-    if (themeBtn) {
-      themeBtn.setAttribute(
-        "aria-label",
-        theme === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환"
-      );
-      themeBtn.setAttribute("aria-pressed", String(theme === "dark"));
-    }
-    if (themeIconSun && themeIconMoon) {
-      themeIconSun.style.display = theme === "dark" ? "block" : "none";
-      themeIconMoon.style.display = theme === "dark" ? "none" : "block";
-    }
-    if (themeModeLabel) {
-      themeModeLabel.textContent =
-        theme === "dark" ? "현재 다크 토큰 표시 중 · 클릭해 복사" : "현재 라이트 토큰 표시 중 · 클릭해 복사";
-    }
-    renderSwatches(theme);
-    if (persist) {
-      try {
-        localStorage.setItem("somil-portfolio-theme", theme);
-      } catch (_) {}
-    }
-  }
-
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next, true);
-    });
-  }
 
   /* === TOAST === */
   const toastEl = document.getElementById("copy-toast");
@@ -278,11 +229,11 @@
   /* === SWATCHES === */
   const swatchGrid = document.getElementById("swatch-grid");
 
-  function renderSwatches(theme) {
+  function renderSwatches() {
     if (!swatchGrid) return;
     swatchGrid.innerHTML = "";
     SWATCHES.forEach(function (item) {
-      const hex = theme === "dark" ? item.dark : item.light;
+      const hex = item.hex;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "swatch-btn";
@@ -502,7 +453,7 @@
   }
 
   /* === INIT === */
-  applyTheme(getInitialTheme(), false);
+  renderSwatches();
   renderChapterList();
   selectChapter(0, 0);
 })();

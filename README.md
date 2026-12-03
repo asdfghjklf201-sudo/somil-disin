@@ -1,13 +1,13 @@
 # Somil Design — 개인 디자인 & 엔지니어링 포트폴리오
 
-따뜻한 크림·에디토리얼 톤(라이트/다크 전환 지원)으로 제작한 정적 웹 포트폴리오 저장소입니다.  
+따뜻한 크림·에디토리얼 톤으로 제작한 정적 웹 포트폴리오 저장소입니다.  
 대표 프로젝트인 **솜일기(Somil Diary)**의 실기기 화면 워크스루, 아키텍처, 문제 해결 기록, 인터랙티브 디자인 시스템을 함께 담았습니다.
 
 ## 구성 파일
 
 - `index.html`: 메인 포트폴리오 (소개 · 프로젝트 목록 · 솜일기 케이스 스터디 · 디자인 시스템 · 연락처)
-- `styles.css`: 4px 그리드, 라이트/다크 시맨틱 토큰, 5감정 스케일, 반응형 레이아웃
-- `script.js`: 테마 전환, 7단계 Galaxy Note20 실기기 워크스루, 확대 보기(Lightbox), 솜이 표정 전환, 컬러 토큰 복사
+- `styles.css`: 4px 그리드, 크림 종이 시맨틱 토큰, 5감정 스케일, 반응형 레이아웃
+- `script.js`: 7단계 Galaxy Note20 실기기 워크스루, 확대 보기(Lightbox), 솜이 표정 전환, 컬러 토큰 복사
 - `assets/screenshots/`: Galaxy Note20 실기기에서 촬영한 개인정보 제거 스크린샷 10장
 - `assets/docs/somil-diary-portfolio.pdf`: 솜일기 16장 발표용 PDF
 - `assets/fonts/`: Plus Jakarta Sans, IBM Plex Mono 로컬 글꼴 및 OFL 라이선스
