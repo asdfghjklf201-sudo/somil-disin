@@ -8,6 +8,7 @@
 - `index.html`: 메인 포트폴리오 (소개 · 프로젝트 목록 · 솜일기 케이스 스터디 · 디자인 시스템 · 연락처)
 - `styles.css`: 4px 그리드, 크림 종이 시맨틱 토큰, 5감정 스케일, 반응형 레이아웃
 - `script.js`: 7단계 Galaxy Note20 실기기 워크스루, 확대 보기(Lightbox), 솜이 표정 전환, 컬러 토큰 복사
+- `swarm-intro.js` & `vendor/cursor-swarm-build/`: `cursor-swarm-build` (MIT License, Hadbi Mohamed) 기반 솜일기 웜 팔레트 페이지 리빌드 인트로 애니메이션
 - `assets/hero-scene.jpg`: 크림 종이 일기장과 목화솜 정물 히어로 배경 이미지
 - `assets/screenshots/`: Galaxy Note20 실기기에서 촬영한 개인정보 제거 스크린샷 10장
 - `assets/docs/somil-diary-portfolio.pdf`: 솜일기 16장 발표용 PDF

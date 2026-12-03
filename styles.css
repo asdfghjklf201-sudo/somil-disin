@@ -297,6 +297,31 @@ a {
   gap: var(--s-2);
 }
 
+.nav-ghost-btn {
+  height: 36px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+.nav-ghost-btn:hover {
+  color: var(--ink-primary);
+  background: var(--surface-subtle);
+}
+
+.nav-ghost-btn:active {
+  transform: scale(0.98);
+}
+
 .nav-pdf-btn {
   height: 36px;
   padding: 0 var(--s-4);
@@ -356,14 +381,21 @@ a {
   gap: var(--s-1);
 }
 
-.mobile-drawer a {
+.mobile-drawer a,
+.mobile-drawer-btn {
   padding: var(--s-3) var(--s-2);
   border-radius: var(--r-sm);
   font-size: 15px;
   color: var(--ink-primary);
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
 }
 
-.mobile-drawer a:hover {
+.mobile-drawer a:hover,
+.mobile-drawer-btn:hover {
   background: var(--surface-subtle);
 }
 
@@ -1472,6 +1504,7 @@ a {
 
 @media (max-width: 760px) {
   .nav-links,
+  .nav-ghost-btn,
   .nav-pdf-btn {
     display: none;
   }
