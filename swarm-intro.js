@@ -8,7 +8,7 @@ import { buildIntro } from "./vendor/cursor-swarm-build/index.js";
 const SESSION_KEY = "somil-portfolio-swarm-seen";
 
 const SWARM_OPTIONS = {
-  speed: 2,
+  speed: 0.65,
   tour: true,
   hud: false,
   respectReducedMotion: true,
