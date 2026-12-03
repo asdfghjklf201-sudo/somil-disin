@@ -10,17 +10,17 @@ const TARGET_BUILD = 14;
 const ARRIVE_EARLY = 0.05;
 /** The longest a move between two layers takes; any extra wait is spent standing still. */
 const MAX_TRAVEL = 0.85;
-const GAP = 0.1;
+const GAP = 0.24;
 /** The page scrolls back to the top this fast once everything is built, in pixels per second. */
 const RETURN_SPEED = 1100;
-const MIN_OUTRO = 0.8;
-const MAX_OUTRO = 3.2;
-const MIN_CURSORS = 6;
-const MAX_CURSORS = 14;
+const MIN_OUTRO = 0.7;
+const MAX_OUTRO = 1.6;
+const MIN_CURSORS = 4;
+const MAX_CURSORS = 5;
 function baseDuration(layer) {
     if (layer.kind === 'text')
-        return clamp(0.35 + layer.chars * 0.02, 0.4, 1.4);
-    return layer.kind === 'media' ? 0.9 : 0.7;
+        return clamp(0.55 + layer.chars * 0.028, 0.65, 1.6);
+    return layer.kind === 'media' ? 0.95 : 0.72;
 }
 /** Where a cursor works on a layer, from where it starts to where it finishes. */
 function stroke(layer) {
@@ -93,7 +93,11 @@ export function buildPlan(layers, viewport, look = {}) {
                 frames.push({ t: arrive - MAX_TRAVEL, x: previous.x, y: previous.y, bend: bow() });
             }
             frames.push({ t: arrive, ...from, bend: 0 });
-            frames.push({ t: Math.max(item.revealAt, item.end - 0.04), ...to, bend: bow() });
+            const finishAt = item.layer.kind === 'text' ? item.end : Math.max(item.revealAt, item.end - 0.04);
+            frames.push({ t: finishAt, ...to, bend: 0 });
+            if (item.layer.kind === 'text') {
+                frames.push({ t: item.end + 0.12, ...to, bend: bow() });
+            }
         }
         if (own.length === 0) {
             for (let t = INTRO + 0.9; t < lastEnd; t += 1.1) {

@@ -9,24 +9,21 @@ import { buildIntro } from "./vendor/cursor-swarm-build/index.js";
 const SESSION_KEY = "somil-portfolio-swarm-seen";
 
 const SWARM_OPTIONS = {
-  speed: 0.75,
-  tour: true,
+  speed: 0.85,
+  tour: false,
   hud: false,
   respectReducedMotion: true,
   cursor: {
     style: "arrow",
     size: 0.95,
     tags: true,
-    names: ["솜이", "Layout", "Tokens", "Copy", "Android", "Rust", "Gemma", "A11y"],
+    names: ["솜이", "Layout", "Tokens", "Copy", "Android"],
     colors: [
       "#7A4A2B",
       "#A34F38",
       "#5E6B52",
       "#5F7C9E",
-      "#C08A2E",
-      "#7C6C99",
-      "#5E7F6A",
-      "#8C5E3C"
+      "#C08A2E"
     ]
   }
 };

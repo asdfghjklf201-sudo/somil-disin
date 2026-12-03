@@ -73,10 +73,21 @@ function walk(parent, found) {
             walk(child, found);
     }
 }
-/** Every layer under `root`, in reading order. */
+/** Every layer under `root` (or marked `[data-swarm-stage]` sections), in reading order. */
 export function collectLayers(root) {
     const found = [];
-    walk(root, found);
+    const stages = root.querySelectorAll('[data-swarm-stage]');
+    if (stages.length > 0) {
+        for (const stage of stages) {
+            const style = getComputedStyle(stage);
+            if (style.display === 'none' || style.visibility === 'hidden')
+                continue;
+            walk(stage, found);
+        }
+    }
+    else {
+        walk(root, found);
+    }
     if (found.length <= MAX_LAYERS)
         return found;
     const area = (layer) => layer.frame.w * layer.frame.h;

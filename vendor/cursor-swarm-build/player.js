@@ -154,7 +154,7 @@ export function startPlayer({ canvas, layers, speed: initialSpeed, tour: initial
             if (time < item.revealAt || shown.has(index))
                 return;
             shown.add(index);
-            const length = item.layer.kind === 'text' ? item.end - item.start : REVEAL_SECONDS;
+            const length = item.layer.kind === 'text' ? (item.end - item.start) * 0.88 : REVEAL_SECONDS;
             const animation = reveal(item.layer.element, item.layer, length / speed);
             running.add(animation);
             animation.finished.then(() => running.delete(animation), () => running.delete(animation));
