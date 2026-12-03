@@ -2,13 +2,13 @@ import { drawFrame } from './draw.js';
 import { clamp, smoothDamp } from './geometry.js';
 import { buildPlan, INTRO } from './plan.js';
 /** How long the page takes to glide to the cursors, while building and while returning to the top. */
-const FOLLOW_SMOOTH = 0.7;
-const RETURN_SMOOTH = 1.3;
+const FOLLOW_SMOOTH = 0.34;
+const RETURN_SMOOTH = 0.75;
 /** Top speed of the tour in pixels per second, building and returning. */
-const FOLLOW_PIXELS = 1500;
-const RETURN_PIXELS = 2400;
+const FOLLOW_PIXELS = 2400;
+const RETURN_PIXELS = 3600;
 /** How far above the viewport's middle the page follows the layer being built. */
-const FOLLOW_OFFSET = 0.35;
+const FOLLOW_OFFSET = 0.38;
 const REVEAL_SECONDS = 0.25;
 /** The longest the intro waits after its timeline for the page to finish scrolling back, in seconds. */
 const SETTLE_LIMIT = 2.5;
@@ -101,7 +101,7 @@ export function startPlayer({ canvas, layers, speed: initialSpeed, tour: initial
      * lurches or stops dead, and settles back to the top the same way once everything is built.
      */
     const focusY = () => {
-        const active = plan.layers.filter((item) => time >= item.start && time <= item.end + 0.3);
+        const active = plan.layers.filter((item) => time + 0.45 >= item.start && time <= item.end + 0.15);
         const small = active.filter((item) => item.layer.box.h < window.innerHeight * 0.6);
         const pool = small.length > 0 ? small : active;
         if (pool.length === 0)
@@ -121,8 +121,9 @@ export function startPlayer({ canvas, layers, speed: initialSpeed, tour: initial
         const returning = time >= plan.duration - plan.outro;
         const wanted = returning || time < INTRO ? 0 : focusY() - window.innerHeight * FOLLOW_OFFSET;
         const limit = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
-        const smooth = Math.max((returning ? RETURN_SMOOTH : FOLLOW_SMOOTH) / speed, 0.2);
-        const top = (returning ? RETURN_PIXELS : FOLLOW_PIXELS) * speed;
+        const rate = Math.max(speed, 1);
+        const smooth = Math.max((returning ? RETURN_SMOOTH : FOLLOW_SMOOTH) / rate, 0.18);
+        const top = (returning ? RETURN_PIXELS : FOLLOW_PIXELS) * rate;
         // Two springs in a row: the first softens where the page is heading, the second carries the
         // page there. A single spring starts a long move with a jolt; two start and end it gently.
         const heading = smoothDamp(aim, clamp(wanted, 0, limit), aimVelocity, smooth * 0.8, seconds, top);
