@@ -1,6 +1,6 @@
 import { drawFrame } from './draw.js';
 import { clamp, smoothDamp } from './geometry.js';
-import { buildPlan, INTRO } from './plan.js';
+import { buildPlan, INTRO } from './plan.js?v=20261203-2';
 /** How long the page takes to glide to the cursors, while building and while returning to the top. */
 const FOLLOW_SMOOTH = 0.34;
 const RETURN_SMOOTH = 0.75;
@@ -134,11 +134,14 @@ export function startPlayer({ canvas, layers, speed: initialSpeed, tour: initial
         velocity = moved.velocity;
         window.scrollTo({ top: position, behavior: 'instant' });
     };
+    const prevScrollBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
     const stop = () => {
         cancelAnimationFrame(frame);
         window.removeEventListener('resize', onResize);
         window.removeEventListener('wheel', onWheel);
         window.removeEventListener('touchstart', onWheel);
+        document.documentElement.style.scrollBehavior = prevScrollBehavior;
         for (const animation of running)
             animation.cancel();
         running.clear();

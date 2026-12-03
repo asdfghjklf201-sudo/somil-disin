@@ -1,7 +1,7 @@
 import { resolveCursor } from './cursor.js';
 import { createHud, DEFAULT_LABELS } from './hud.js';
-import { collectLayers } from './layers.js';
-import { hideLayers, startPlayer } from './player.js';
+import { collectLayers } from './layers.js?v=20261203-2';
+import { hideLayers, startPlayer } from './player.js?v=20261203-2';
 export { countChanges, createReplayGate } from './replay-gate.js';
 /** Lets web fonts and the first layout settle before the page is measured. */
 const SETTLE_MS = 250;

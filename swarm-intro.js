@@ -4,7 +4,7 @@
  * Visitors can press Esc anytime to skip.
  */
 
-import { buildIntro } from "./vendor/cursor-swarm-build/index.js";
+import { buildIntro } from "./vendor/cursor-swarm-build/index.js?v=20261203-2";
 
 const SESSION_KEY = "somil-portfolio-swarm-seen";
 
