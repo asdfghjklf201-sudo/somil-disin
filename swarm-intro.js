@@ -33,7 +33,7 @@ const SWARM_OPTIONS = {
 let activeIntro = null;
 
 function runRebuild() {
-  const stage = document.getElementById("main-content");
+  const stage = document.getElementById("page-root");
   if (!stage) return;
 
   window.scrollTo({ top: 0, behavior: "instant" });
