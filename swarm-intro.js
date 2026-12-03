@@ -10,7 +10,7 @@ const SESSION_KEY = "somil-portfolio-swarm-seen";
 const SWARM_OPTIONS = {
   speed: 2,
   tour: true,
-  hud: true,
+  hud: false,
   respectReducedMotion: true,
   cursor: {
     style: "arrow",
@@ -42,6 +42,22 @@ const SWARM_OPTIONS = {
 
 let activeIntro = null;
 
+function setButtonLabels(playing) {
+  const replayButtons = document.querySelectorAll("[data-replay-swarm]");
+  replayButtons.forEach((btn) => {
+    const labelSpan = btn.querySelector("span");
+    if (playing) {
+      btn.setAttribute("aria-busy", "true");
+      if (labelSpan) labelSpan.textContent = "건너뛰기";
+      else btn.textContent = "건너뛰기";
+    } else {
+      btn.removeAttribute("aria-busy");
+      if (labelSpan) labelSpan.textContent = "리빌드 재생";
+      else btn.textContent = "리빌드 애니메이션 재생";
+    }
+  });
+}
+
 function runRebuild(optionsOverride = {}) {
   const stage = document.getElementById("main-content");
   if (!stage) return;
@@ -52,9 +68,7 @@ function runRebuild(optionsOverride = {}) {
   }
 
   window.scrollTo({ top: 0, behavior: "instant" });
-
-  const replayButtons = document.querySelectorAll("[data-replay-swarm]");
-  replayButtons.forEach((btn) => btn.setAttribute("aria-busy", "true"));
+  setButtonLabels(true);
 
   activeIntro = buildIntro(stage, {
     ...SWARM_OPTIONS,
@@ -63,7 +77,7 @@ function runRebuild(optionsOverride = {}) {
 
   activeIntro.finished.finally(() => {
     activeIntro = null;
-    replayButtons.forEach((btn) => btn.removeAttribute("aria-busy"));
+    setButtonLabels(false);
   });
 }
 
@@ -76,6 +90,10 @@ function bindReplayButtons() {
       if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
         mobileDrawer.classList.remove("is-open");
         if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
+      }
+      if (activeIntro) {
+        activeIntro.skip();
+        return;
       }
       runRebuild({ respectReducedMotion: false });
     });
