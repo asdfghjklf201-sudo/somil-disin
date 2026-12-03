@@ -1,5 +1,6 @@
 /* Somil Design — cursor-swarm-build integration (MIT)
- * Plays a warm-palette layer rebuild intro once per session on entry.
+ * Plays a warm-palette layer rebuild intro once per session on entry,
+ * starting cleanly from a blank cream canvas with zero flash of finished content.
  * Visitors can press Esc anytime to skip.
  */
 
@@ -32,12 +33,23 @@ const SWARM_OPTIONS = {
 
 let activeIntro = null;
 
+function revealRoot() {
+  document.documentElement.classList.remove("swarm-pending");
+}
+
 function runRebuild() {
   const stage = document.getElementById("page-root");
-  if (!stage) return;
+  if (!stage) {
+    revealRoot();
+    return;
+  }
 
   window.scrollTo({ top: 0, behavior: "instant" });
   activeIntro = buildIntro(stage, SWARM_OPTIONS);
+  // Layers inside #page-root are now synchronously hidden by buildIntro;
+  // unmask #page-root in the same tick so zero finished content ever flashes.
+  revealRoot();
+
   activeIntro.finished.finally(() => {
     activeIntro = null;
   });
@@ -45,8 +57,10 @@ function runRebuild() {
 
 function maybeAutoPlay() {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    revealRoot();
     return;
   }
+
   let alreadySeen = false;
   try {
     alreadySeen = sessionStorage.getItem(SESSION_KEY) === "1";
@@ -57,10 +71,17 @@ function maybeAutoPlay() {
     alreadySeen = false;
   }
 
-  if (!alreadySeen) {
-    requestAnimationFrame(() => {
-      setTimeout(runRebuild, 180);
-    });
+  if (alreadySeen) {
+    revealRoot();
+    return;
+  }
+
+  // Wait for first layout frame (and hero images/fonts settle inside buildIntro)
+  // while #page-root stays concealed on the blank cream canvas.
+  if (document.readyState === "complete") {
+    requestAnimationFrame(runRebuild);
+  } else {
+    window.addEventListener("load", () => requestAnimationFrame(runRebuild), { once: true });
   }
 }
 
